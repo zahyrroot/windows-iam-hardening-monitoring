@@ -1,3 +1,9 @@
+<p align="center">
+  <img src="project-overview.png"
+       alt="Windows IAM and Security Hardening Project Overview"
+       width="100%">
+</p>
+
 # Windows IAM Hardening and Monitoring
 
 A practical, read-only assessment toolkit for reviewing Windows identity and access controls, selected Windows security settings, and Wazuh event collection.
