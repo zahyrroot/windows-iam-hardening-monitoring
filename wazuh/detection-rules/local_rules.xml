@@ -1,0 +1,59 @@
+<group name="windows,iam,local,">
+  <!-- Windows local and domain account lifecycle events -->
+  <rule id="100100" level="8">
+    <field name="win.system.eventID">4720</field>
+    <description>Windows account created</description>
+    <group>iam,account_management,</group>
+  </rule>
+
+  <rule id="100101" level="7">
+    <field name="win.system.eventID">4722</field>
+    <description>Windows account enabled</description>
+    <group>iam,account_management,</group>
+  </rule>
+
+  <rule id="100102" level="7">
+    <field name="win.system.eventID">4725</field>
+    <description>Windows account disabled</description>
+    <group>iam,account_management,</group>
+  </rule>
+
+  <rule id="100103" level="8">
+    <field name="win.system.eventID">4726</field>
+    <description>Windows account deleted</description>
+    <group>iam,account_management,</group>
+  </rule>
+
+  <rule id="100104" level="7">
+    <field name="win.system.eventID">4738</field>
+    <description>Windows user account changed</description>
+    <group>iam,account_management,</group>
+  </rule>
+
+  <!-- Security-enabled group membership changes -->
+  <rule id="100110" level="8">
+    <field name="win.system.eventID" type="pcre2">^(4728|4732|4756)$</field>
+    <description>Member added to a security-enabled Windows group</description>
+    <group>iam,group_membership,</group>
+  </rule>
+
+  <rule id="100111" level="8">
+    <field name="win.system.eventID" type="pcre2">^(4729|4733|4757)$</field>
+    <description>Member removed from a security-enabled Windows group</description>
+    <group>iam,group_membership,</group>
+  </rule>
+
+  <!-- Authentication event. Tune thresholds and context to reduce noise. -->
+  <rule id="100120" level="5">
+    <field name="win.system.eventID">4625</field>
+    <description>Windows logon failure. Investigate source, account, logon type, and frequency.</description>
+    <group>iam,authentication,</group>
+  </rule>
+
+  <!-- This event can be normal for approved administrative activity. -->
+  <rule id="100130" level="7">
+    <field name="win.system.eventID">4672</field>
+    <description>Special privileges assigned to a new Windows logon</description>
+    <group>iam,privileged_logon,</group>
+  </rule>
+</group>

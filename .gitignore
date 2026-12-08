@@ -1,0 +1,29 @@
+# Assessment output and exports
+output/
+reports/generated/
+**/*-audit-*.csv
+**/*-audit-*.json
+**/*-report-*.csv
+**/*-report-*.json
+*.evtx
+*.etl
+*.pcap
+*.pcapng
+
+# Secrets and local configuration
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+*.kdbx
+id_rsa
+id_ed25519
+
+# Editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
